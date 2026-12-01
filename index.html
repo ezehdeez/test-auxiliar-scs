@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <meta name="description" content="Practica con tests de oposición y comprueba tus resultados.">
+    <title>OpoTest — practica a tu ritmo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="OpoTest, inicio">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>opo<span class="brand-accent">test</span></span>
+        </a>
+        <div class="header-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Tu próximo aprobado empieza aquí</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="view start-view" id="start-view" aria-labelledby="welcome-title">
+          <div class="intro">
+            <p class="eyebrow"><span class="eyebrow-line"></span> PREPÁRATE CON INTENCIÓN</p>
+            <h1 id="welcome-title">Cada pregunta<br>te acerca a <span>tu plaza.</span></h1>
+            <p class="intro-copy">Un buen resultado empieza con práctica constante. Elige la duración de tu test y ponte a prueba.</p>
+            <div class="bank-note">
+              <span class="bank-icon" aria-hidden="true">✳</span>
+              <span><strong id="bank-count">300 preguntas</strong><br>en el banco de preguntas</span>
+            </div>
+          </div>
+
+          <div class="setup-card">
+            <div class="card-heading">
+              <span class="step-label">TU SESIÓN</span>
+              <span class="step-number">01 <span>/ 01</span></span>
+            </div>
+            <h2>¿Cuántas preguntas?</h2>
+            <p class="card-subtitle">Todas las preguntas se seleccionan al azar.</p>
+            <fieldset class="question-counts" aria-label="Número de preguntas">
+              <label class="count-option">
+                <input type="radio" name="question-count" value="20" checked>
+                <span class="count-number">20</span>
+                <span class="count-caption">Rápido <span>· 10 min</span></span>
+                <span class="radio-indicator" aria-hidden="true"></span>
+              </label>
+              <label class="count-option">
+                <input type="radio" name="question-count" value="50">
+                <span class="count-number">50</span>
+                <span class="count-caption">Completo <span>· 25 min</span></span>
+                <span class="radio-indicator" aria-hidden="true"></span>
+              </label>
+              <label class="count-option">
+                <input type="radio" name="question-count" value="100">
+                <span class="count-number">100</span>
+                <span class="count-caption">Intensivo <span>· 50 min</span></span>
+                <span class="radio-indicator" aria-hidden="true"></span>
+              </label>
+            </fieldset>
+            <h2 class="mode-heading">¿Cómo quieres practicar?</h2>
+            <fieldset class="mode-options" aria-label="Modo de test">
+              <label class="mode-option">
+                <input type="radio" name="test-mode" value="study" checked>
+                <span class="mode-icon study-icon" aria-hidden="true">✳</span>
+                <span class="mode-copy">
+                  <strong>Modo Estudio</strong>
+                  <small>Corrección al instante</small>
+                </span>
+                <span class="radio-indicator" aria-hidden="true"></span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="test-mode" value="exam">
+                <span class="mode-icon exam-icon" aria-hidden="true">◷</span>
+                <span class="mode-copy">
+                  <strong>Modo Simulacro</strong>
+                  <small>Tiempo límite y corrección final</small>
+                </span>
+                <span class="radio-indicator" aria-hidden="true"></span>
+              </label>
+            </fieldset>
+            <div class="timer-setting" id="timer-setting" hidden>
+              <label for="time-limit">Tiempo límite</label>
+              <div class="time-input-wrap">
+                <input id="time-limit" type="number" min="1" max="300" step="1" value="30" inputmode="numeric">
+                <span>minutos</span>
+              </div>
+              <p>El test finalizará automáticamente cuando se agote el tiempo.</p>
+            </div>
+            <div class="penalty-setting">
+              <label class="penalty-toggle" for="penalty-enabled">
+                <span>Penalizar respuestas incorrectas</span>
+                <input id="penalty-enabled" type="checkbox" role="switch" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+              <div class="penalty-choice" id="penalty-choice">
+                <label for="penalty-factor">Criterio de penalización</label>
+                <select id="penalty-factor">
+                  <option value="3">1/3 · 3 fallos restan 1 acierto</option>
+                  <option value="4">1/4 · 4 fallos restan 1 acierto</option>
+                </select>
+              </div>
+              <p>Las respuestas en blanco no penalizan.</p>
+              <p class="error-message preference-error" id="preference-error" role="alert" hidden></p>
+            </div>
+            <p class="error-message" id="start-error" role="alert" hidden></p>
+            <button class="button button-primary start-button" id="start-button" type="button">
+              Empezar test <span aria-hidden="true">→</span>
+            </button>
+            <button class="button button-secondary review-button" id="review-button" type="button" disabled>
+              Repasar preguntas falladas <span class="review-count" id="review-count">0</span>
+            </button>
+            <p class="error-message storage-error" id="review-storage-error" role="alert" hidden></p>
+            <p class="privacy-note"><span aria-hidden="true">✓</span> <span id="session-note">Sin límite de tiempo · A tu ritmo</span></p>
+          </div>
+        </section>
+
+        <section class="view quiz-view" id="quiz-view" aria-labelledby="quiz-question" hidden>
+          <div class="quiz-topline">
+            <button class="text-button exit-button" id="exit-button" type="button">
+              <span aria-hidden="true">←</span> Salir del test
+            </button>
+            <div class="quiz-status">
+              <div class="timer-display" id="timer-display" role="timer" aria-label="Tiempo restante" hidden>
+                <span aria-hidden="true">◷</span> <span id="timer-value">30:00</span>
+              </div>
+              <span class="quiz-penalty-note" id="quiz-penalty-note"></span>
+              <span class="quiz-tag"><span class="status-dot" aria-hidden="true"></span> TEST EN CURSO</span>
+            </div>
+          </div>
+
+          <div class="quiz-heading">
+            <div>
+              <p class="eyebrow">PON A PRUEBA LO QUE SABES</p>
+              <h1>Tu sesión de práctica</h1>
+            </div>
+            <div class="question-counter"><strong id="current-number">01</strong><span> / </span><span id="total-number">20</span></div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+          <div class="progress-meta">
+            <span id="answered-count">0 respondidas</span>
+            <span id="remaining-count">20 por responder</span>
+          </div>
+          <section class="question-nav-section" id="question-nav-section" aria-label="Navegación de preguntas" hidden>
+            <div class="question-nav-heading">
+              <span>NAVEGA POR LAS PREGUNTAS</span>
+              <span><i class="nav-legend-answered"></i> Respondida <i class="nav-legend-blank"></i> En blanco</span>
+            </div>
+            <div class="question-nav" id="question-nav" role="group" aria-label="Ir a pregunta"></div>
+          </section>
+
+          <article class="question-card">
+            <div class="question-meta">
+              <span class="question-label">PREGUNTA <span id="question-origin"></span></span>
+              <span class="points-label"><span aria-hidden="true">✳</span> 1 punto</span>
+            </div>
+            <h2 id="quiz-question"></h2>
+            <div class="answer-list" id="answer-list" role="group" aria-label="Elige una respuesta"></div>
+            <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite" hidden></div>
+            <button class="text-button clear-answer-button" id="clear-answer-button" type="button" hidden>× Dejar en blanco</button>
+          </article>
+
+          <div class="quiz-actions">
+            <button class="button button-secondary" id="previous-button" type="button">← <span>Anterior</span></button>
+            <button class="button button-primary next-button" id="next-button" type="button" disabled>
+              Siguiente <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="finish-simulation" id="finish-simulation" hidden>
+            <button class="button button-primary finish-button" id="finish-button" type="button">
+              Finalizar simulacro <span aria-hidden="true">✓</span>
+            </button>
+            <p>Las preguntas sin responder se corregirán como en blanco.</p>
+          </div>
+        </section>
+
+        <section class="view results-view" id="results-view" aria-labelledby="results-title" hidden>
+          <div class="results-banner">
+            <span class="results-spark" aria-hidden="true">✳</span>
+            <p class="eyebrow">SESIÓN COMPLETADA</p>
+            <h1 id="results-title">¡Buen trabajo!</h1>
+            <p id="results-message">Cada sesión cuenta. Sigue así.</p>
+            <div class="score-display" aria-live="polite" aria-atomic="true"><strong id="score-grade">0,00</strong><span>/ 10</span></div>
+            <p class="score-caption">nota final</p>
+            <p class="score-secondary"><strong id="score-percent">0</strong>% de aciertos</p>
+            <p class="penalty-summary" id="penalty-summary"></p>
+          </div>
+          <p class="error-message storage-error results-storage-error" id="results-storage-error" role="alert" hidden></p>
+          <div class="results-penalty-setting">
+            <label class="penalty-toggle" for="penalty-enabled-results">
+              <span>Penalizar respuestas incorrectas</span>
+              <input id="penalty-enabled-results" type="checkbox" role="switch" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+            <div class="penalty-choice" id="penalty-choice-results">
+              <label for="penalty-factor-results">Criterio de penalización</label>
+              <select id="penalty-factor-results">
+                <option value="3">1/3 · 3 fallos restan 1 acierto</option>
+                <option value="4">1/4 · 4 fallos restan 1 acierto</option>
+              </select>
+            </div>
+            <p class="comparison-note">Cambia este ajuste para comparar la nota sin repetir el test.</p>
+            <p class="preference-error error-message" id="preference-error-results" role="alert" hidden></p>
+          </div>
+          <div class="results-stats">
+            <div class="result-stat">
+              <span class="stat-icon correct-icon" aria-hidden="true">✓</span>
+              <span class="stat-value" id="correct-total">0</span>
+              <span class="stat-label">Correctas</span>
+            </div>
+            <div class="result-stat">
+              <span class="stat-icon incorrect-icon" aria-hidden="true">×</span>
+              <span class="stat-value" id="incorrect-total">0</span>
+              <span class="stat-label">Incorrectas</span>
+            </div>
+            <div class="result-stat">
+              <span class="stat-icon blank-icon" aria-hidden="true">—</span>
+              <span class="stat-value" id="blank-total">0</span>
+              <span class="stat-label">En blanco</span>
+            </div>
+            <div class="result-stat">
+              <span class="stat-icon total-icon" aria-hidden="true">≡</span>
+              <span class="stat-value" id="completed-total">0</span>
+              <span class="stat-label">Preguntas</span>
+            </div>
+          </div>
+          <div class="review-section" id="review-section" hidden>
+            <h2>Revisión de respuestas</h2>
+            <div class="review-list" id="review-list"></div>
+          </div>
+          <button class="button button-primary retry-button" id="retry-button" type="button">
+            Hacer otro test <span aria-hidden="true">↗</span>
+          </button>
+        </section>
+      </main>
+      <footer class="site-footer"><span>OPOTEST</span><span>Un paso más cerca de tu objetivo.</span></footer>
+    </div>
+  </body>
+</html>
